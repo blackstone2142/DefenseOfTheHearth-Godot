@@ -9,12 +9,18 @@ var cap: int
 var allowed_types: Array = []
 var blocked_types: Array = []
 var allowed_supertypes: Array = []
+var blocked_supertypes: Array = []
+var allowed_subtypes: Array = []
+var blocked_subtypes: Array = []
 
-func setup(new_cap: int, new_types: Array = [], new_blocked: Array = [], new_supertypes: Array = []) -> void:
+func setup(new_cap: int, new_types: Array = [], new_blocked_types: Array = [], new_supertypes: Array = [], new_blocked_supertypes: Array = [], new_subtypes: Array = [], new_blocked_subtypes: Array = []) -> void:
 	cap = new_cap
 	allowed_types = new_types
-	blocked_types = new_blocked
+	blocked_types = new_blocked_types
 	allowed_supertypes = new_supertypes
+	blocked_supertypes = new_blocked_supertypes
+	allowed_subtypes = new_subtypes
+	blocked_subtypes = new_blocked_subtypes
 
 func is_full() -> bool:
 	if cap == UNCAPPED:
@@ -22,11 +28,17 @@ func is_full() -> bool:
 	return cards.size() >= cap
 
 func accepts_card(card: Dictionary) -> bool:
-	if card["type"] in blocked_types:
+	if card.get("type","") in blocked_types:
 		return false
-	if not allowed_types.is_empty() and not card["type"] in allowed_types:
+	if card.get("superType","") in blocked_supertypes:
 		return false
-	if not allowed_supertypes.is_empty() and not card["superType"] in allowed_supertypes:
+	if card.get("subType","") in blocked_subtypes:
+		return false
+	if not allowed_types.is_empty() and not card.get("type","") in allowed_types:
+		return false
+	if not allowed_supertypes.is_empty() and not card.get("superType","") in allowed_supertypes:
+		return false
+	if not allowed_subtypes.is_empty() and not card.get("subType","") in allowed_subtypes:
 		return false
 	return true
 
