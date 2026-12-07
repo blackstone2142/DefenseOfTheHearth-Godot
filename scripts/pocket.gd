@@ -27,7 +27,7 @@ func is_full() -> bool:
 		return false
 	var count := 0
 	for item in cards:
-		if item["type"] != "Token":
+		if not item["isToken"]:
 			count+= 1
 	return count >= cap
 
@@ -47,12 +47,14 @@ func accepts_card(card: Dictionary) -> bool:
 	return true
 
 func can_add(card: Dictionary) -> bool:
+	if card["isToken"] == true:
+		return accepts_card(card)
 	return not is_full() and accepts_card(card)
 
 func add_card(card: Dictionary) -> bool:
 	if not can_add(card):
 		return false
-	var entry := {"id": card["id"], "type": card["type"]}
+	var entry := {"id": card["id"], "isToken": card["isToken"]}
 	cards.append(entry)
 	return true
 
