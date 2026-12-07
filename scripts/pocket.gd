@@ -25,7 +25,11 @@ func setup(new_cap: int, new_types: Array = [], new_blocked_types: Array = [], n
 func is_full() -> bool:
 	if cap == UNCAPPED:
 		return false
-	return cards.size() >= cap
+	var count := 0
+	for item in cards:
+		if item["type"] != "Token":
+			count+= 1
+	return count >= cap
 
 func accepts_card(card: Dictionary) -> bool:
 	if card.get("type","") in blocked_types:
@@ -48,14 +52,16 @@ func can_add(card: Dictionary) -> bool:
 func add_card(card: Dictionary) -> bool:
 	if not can_add(card):
 		return false
-	cards.append(card["id"])
+	var entry := {"id": card["id"], "type": card["type"]}
+	cards.append(entry)
 	return true
 
 func remove_card(card_id: String) -> bool:
-	if not cards.has(card_id):
-		return false
-	cards.erase(card_id)
-	return true
+	for i in cards.size():
+		if cards[i]["id"] == card_id:
+			cards.remove_at(i)
+			return true
+	return false
 
 func shuffle() -> void:
 	cards.shuffle()
@@ -63,4 +69,5 @@ func shuffle() -> void:
 func draw_top() -> String:
 	if cards.is_empty():
 		return ""
-	return cards.pop_front()
+	var top_card: Dictionary = cards.pop_front()
+	return top_card["id"]
