@@ -28,8 +28,10 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_on_viewport_resized)
 	_on_viewport_resized()
 	p1_board.position = -GameBoard.CENTER
-
-
+	
+	var test_pockets := BoardData.new()
+	print("# of pockets: ", test_pockets.pockets.size())
+	print("Keys in Dictionary: ", test_pockets.pockets.keys())
 
 func _on_viewport_resized() -> void:
 	var size := get_viewport_rect().size
