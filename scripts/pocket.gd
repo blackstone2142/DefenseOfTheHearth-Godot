@@ -73,3 +73,8 @@ func draw_top() -> String:
 		return ""
 	var top_card: Dictionary = cards.pop_front()
 	return top_card["id"]
+
+func peek_top() -> String:
+	if cards.is_empty():
+		return ""
+	return cards[0]["id"]
