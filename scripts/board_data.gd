@@ -72,3 +72,6 @@ func _init() -> void:
 	var supply_discard := Pocket.new()
 	supply_discard.setup(Pocket.UNCAPPED,["Supply"])
 	pockets["Supply Discard"] = supply_discard
+
+func get_pocket(zone_name: String) -> Pocket:
+	return pockets[zone_name]

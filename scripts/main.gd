@@ -16,18 +16,28 @@ var zones: Dictionary = {}
 @onready var game_board: Node2D = $GameBoard
 @onready var p1_board: Node2D = $GameBoard/Player1Board
 @onready var p2_board: Node2D = $GameBoard/Player2Board
-
+@onready var game_manager: GameManager = $GameManager
 
 func _ready() -> void:
 	cards = load_cards("res://data/DefenseoftheHearthCards.json")
 	print("Loaded ", cards.size(), " cards")
 	#show_hand(["HTL-001", "HTL-002", "HTL-004", "HTL-005"])
+	game_manager.card_library = cards
+	
 	for i in PATH_NAMES.size():
 		var x = PATH_START_X + ( i * PATH_SPACING)
 		make_zone(PATH_NAMES[i], PATH_TILE_TEX, Vector2(x, 500))
 	get_viewport().size_changed.connect(_on_viewport_resized)
 	_on_viewport_resized()
 	p1_board.position = -GameBoard.CENTER
+	
+	var test_player1 := Player.new()
+	test_player1.board.get_pocket("Supply Deck").add_card(cards["HTL-001"])
+	test_player1.board.get_pocket("Supply Deck").add_card(cards["HTL-002"])
+	print("Cards in Supply Deck: ", test_player1.board.get_pocket("Supply Deck").cards)
+	print("Can move: ", game_manager.move_top(test_player1.board.get_pocket("Supply Deck"), test_player1.board.get_pocket("Domain")))
+	print("Cards in Supply Deck: ", test_player1.board.get_pocket("Supply Deck").cards)
+	print("Cards in Domain: ", test_player1.board.get_pocket("Domain").cards)
 
 func _on_viewport_resized() -> void:
 	var size := get_viewport_rect().size
