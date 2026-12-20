@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://jnjfkuewk3iw" path="res://scripts/main.gd" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://pj15ijimca6w" path="res://scripts/game_board.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://c3xx7gfi6wvf5" path="res://scripts/game_manager.gd" id="3_h2yge"]
 
 [node name="Main" type="Node2D" unique_id=821961676]
 script = ExtResource("1_0xm2m")
@@ -12,3 +13,6 @@ script = ExtResource("2_0xm2m")
 [node name="Player1Board" type="Node2D" parent="GameBoard" unique_id=556953260]
 
 [node name="Player2Board" type="Node2D" parent="GameBoard" unique_id=1392636460]
+
+[node name="GameManager" type="Node" parent="." unique_id=1692461852]
+script = ExtResource("3_h2yge")
