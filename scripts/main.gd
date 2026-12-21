@@ -21,7 +21,7 @@ var zones: Dictionary = {}
 func _ready() -> void:
 	cards = load_cards("res://data/DefenseoftheHearthCards.json")
 	print("Loaded ", cards.size(), " cards")
-	#show_hand(["HTL-001", "HTL-002", "HTL-004", "HTL-005"])
+	
 	game_manager.card_library = cards
 	
 	for i in PATH_NAMES.size():
@@ -31,13 +31,7 @@ func _ready() -> void:
 	_on_viewport_resized()
 	p1_board.position = -GameBoard.CENTER
 	
-	var test_player1 := Player.new()
-	test_player1.board.get_pocket("Supply Deck").add_card(cards["HTL-001"])
-	test_player1.board.get_pocket("Supply Deck").add_card(cards["HTL-002"])
-	print("Cards in Supply Deck: ", test_player1.board.get_pocket("Supply Deck").cards)
-	print("Can move: ", game_manager.move_top(test_player1.board.get_pocket("Supply Deck"), test_player1.board.get_pocket("Domain")))
-	print("Cards in Supply Deck: ", test_player1.board.get_pocket("Supply Deck").cards)
-	print("Cards in Domain: ", test_player1.board.get_pocket("Domain").cards)
+	
 
 func _on_viewport_resized() -> void:
 	var size := get_viewport_rect().size
