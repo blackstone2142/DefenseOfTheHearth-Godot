@@ -12,6 +12,8 @@ var allowed_supertypes: Array = []
 var blocked_supertypes: Array = []
 var allowed_subtypes: Array = []
 var blocked_subtypes: Array = []
+var tokens_count: bool = false
+
 
 func setup(new_cap: int, new_types: Array = [], new_blocked_types: Array = [], new_supertypes: Array = [], new_blocked_supertypes: Array = [], new_subtypes: Array = [], new_blocked_subtypes: Array = []) -> void:
 	cap = new_cap
@@ -27,7 +29,7 @@ func is_full() -> bool:
 		return false
 	var count := 0
 	for item in cards:
-		if not item["isToken"]:
+		if not item["isToken"] or tokens_count:
 			count+= 1
 	return count >= cap
 
@@ -47,7 +49,7 @@ func accepts_card(card: Dictionary) -> bool:
 	return true
 
 func can_add(card: Dictionary) -> bool:
-	if card["isToken"] == true:
+	if card["isToken"] and not tokens_count:
 		return accepts_card(card)
 	return not is_full() and accepts_card(card)
 

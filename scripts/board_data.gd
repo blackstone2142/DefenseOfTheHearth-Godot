@@ -32,6 +32,10 @@ func _init() -> void:
 		var tile_subType_blocked: Array = []
 		tile.setup(3,tile_type,tile_type_blocked,tile_superType,tile_superType_blocked,tile_subType,tile_subType_blocked)
 		pockets[item] = tile
+		var sub1 := Pocket.new()
+		sub1.setup(1,[],[],["Skill"],[],["Trap"])
+		sub1.tokens_count = true
+		pockets[item+" Sub1"] = sub1
 
 	var building_tiles: Array = ["B1","B2","B3","B4","B5"]
 	for item in building_tiles:
@@ -75,3 +79,6 @@ func _init() -> void:
 
 func get_pocket(zone_name: String) -> Pocket:
 	return pockets[zone_name]
+
+func get_sub_pocket(tile_name: String) -> Pocket:
+	return pockets[tile_name+" Sub1"]

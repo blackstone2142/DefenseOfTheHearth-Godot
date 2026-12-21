@@ -31,8 +31,14 @@ func _ready() -> void:
 	_on_viewport_resized()
 	p1_board.position = -GameBoard.CENTER
 	
+	var test_board := BoardData.new()
+	print("Pockets in board: ", test_board.pockets.size())
+	print("Pocket P3 has Sub Pocket: ", test_board.pockets.has("P3 Sub1"))
+	print("Can add Wall of Fire to P3 Sub1: ", test_board.get_sub_pocket("P3").add_card(cards["HTL-023"]))
+	print("Can a Nobber be added to P1 Sub1: ", test_board.get_sub_pocket("P1").add_card(cards["HTL-088"]))
+	print("Cards in P3 Sub1: ", test_board.get_sub_pocket("P3").cards)
+	print("Can add Wall of Fire to P3 Sub1: ", test_board.get_sub_pocket("P3").add_card(cards["HTL-023"]))
 	
-
 func _on_viewport_resized() -> void:
 	var size := get_viewport_rect().size
 	var sx := size.x / GameBoard.DESIGN_SIZE.x
