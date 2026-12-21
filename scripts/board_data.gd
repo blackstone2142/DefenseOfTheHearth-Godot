@@ -4,6 +4,9 @@ class_name BoardData
 
 var pockets: Dictionary = {}
 
+const PATH_TILES : Array = ["P1","P2","P3","P4","P5"]
+const BUILDING_TILES: Array = ["B1","B2","B3","B4","B5"]
+
 func _init() -> void:
 	var domain := Pocket.new()
 	domain.setup(1,[],[],["Domain"])
@@ -21,8 +24,7 @@ func _init() -> void:
 	portal.setup(4,[],[],["Portal","Creature","Exotic Creature"])
 	pockets["Portal"] = portal
 	
-	var path_tiles: Array = ["P1","P2","P3","P4","P5"]
-	for item in path_tiles:
+	for item in PATH_TILES:
 		var tile := Pocket.new()
 		var tile_type: Array = []
 		var tile_superType: Array = ["Creature","Exotic Creature","Unit"]
@@ -37,8 +39,7 @@ func _init() -> void:
 		sub1.tokens_count = true
 		pockets[item+" Sub1"] = sub1
 
-	var building_tiles: Array = ["B1","B2","B3","B4","B5"]
-	for item in building_tiles:
+	for item in BUILDING_TILES:
 		var tile := Pocket.new()
 		var tile_type: Array = []
 		var tile_superType: Array = ["Building","Unique Building"]
