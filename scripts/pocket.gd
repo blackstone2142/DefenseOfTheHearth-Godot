@@ -80,3 +80,10 @@ func peek_top() -> String:
 	if cards.is_empty():
 		return ""
 	return cards[0]["id"]
+
+func remove_tokens() -> void:
+	var kept : Array = []
+	for item in cards:
+		if not item["isToken"]:
+			kept.append(item)
+	cards = kept

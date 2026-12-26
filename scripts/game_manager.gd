@@ -28,5 +28,10 @@ func _replace_trap(player: Player, zone_name: String, card: Dictionary) -> bool:
 		var old_card: Dictionary = card_library[top_id]
 		var old_type: String = old_card["type"]
 		player.board.get_pocket(DISCARD_FOR[old_type]).add_card(card_library[top_id])
+		_void_tokens(player)
 		return sub.add_card(card)
 	return sub.add_card(card)
+
+func _void_tokens(player: Player) -> void:
+	for item in DISCARD_FOR.values():
+		player.board.get_pocket(item).remove_tokens()
