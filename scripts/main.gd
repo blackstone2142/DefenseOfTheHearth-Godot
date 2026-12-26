@@ -31,6 +31,20 @@ func _ready() -> void:
 	_on_viewport_resized()
 	p1_board.position = -GameBoard.CENTER
 	
+	var test_p1 := Player.new(1)
+	var test_p2 := Player.new(2)
+	print("Player 1 ID: ",test_p1.id, ", ","Player 2 ID: ",test_p2.id)
+	var test_trap: Dictionary = cards["HTL-023"].duplicate()
+	test_trap["id"] = "TEST-001"
+	test_trap["isToken"] = false
+	cards["TEST-001"] = test_trap
+	game_manager.players = {1: test_p1, 2: test_p2}
+	game_manager.place_card(test_p2,"P3",test_trap,1)
+	game_manager.place_card(test_p2,"P3",test_trap,2)
+	print("P1 Supply Discard: ", test_p1.board.get_pocket("Supply Discard").cards)
+	print("P2 Supply Discard: ", test_p2.board.get_pocket("Supply Discard").cards)
+	print("P2 P3 Sub1: ", test_p2.board.get_sub_pocket("P3").cards)
+	
 
 func _on_viewport_resized() -> void:
 	var size := get_viewport_rect().size

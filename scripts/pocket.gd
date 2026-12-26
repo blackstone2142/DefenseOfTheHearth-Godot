@@ -53,10 +53,10 @@ func can_add(card: Dictionary) -> bool:
 		return accepts_card(card)
 	return not is_full() and accepts_card(card)
 
-func add_card(card: Dictionary) -> bool:
+func add_card(card: Dictionary, owner_id : int) -> bool:
 	if not can_add(card):
 		return false
-	var entry := {"id": card["id"], "isToken": card["isToken"]}
+	var entry := {"id": card["id"], "isToken": card["isToken"], "owner": owner_id}
 	cards.append(entry)
 	return true
 
@@ -80,6 +80,11 @@ func peek_top() -> String:
 	if cards.is_empty():
 		return ""
 	return cards[0]["id"]
+
+func peek_owner() -> int:
+	if cards.is_empty():
+		return 0
+	return cards[0]["owner"]	
 
 func remove_tokens() -> void:
 	var kept : Array = []
