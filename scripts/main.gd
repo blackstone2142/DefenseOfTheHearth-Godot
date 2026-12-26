@@ -31,19 +31,7 @@ func _ready() -> void:
 	_on_viewport_resized()
 	p1_board.position = -GameBoard.CENTER
 	
-	var test_player := Player.new()
-	var test_sub := test_player.board.get_sub_pocket("P3")
-	print("Cards in P3 Sub1: ", test_sub.cards)
-	print("Game Manager place card on P3 Sub1: ", game_manager.place_card(test_player,"P3",cards["HTL-023"]))
-	print("Cards in P3 Sub1: ", test_sub.cards)
-	print("Game Manager place card on P3 Sub1: ", game_manager.place_card(test_player,"P3",cards["HTL-023"]))
-	print("Cards in Supply Discard: ", test_player.board.get_pocket("Supply Discard").peek_top())
-	print("Can add nobber to P3 Sub1: ", game_manager.place_card(test_player, "P3",cards["HTL-088"]))
-	print("Cards in Creature Discard: ", test_player.board.get_pocket("Creature Discard").peek_top())
-	print("Cards in P3: ", test_player.board.get_pocket("P3").cards)
-	print("Cards in P3 Sub1: ", test_sub.cards)
-	print("Cards in Void: ", test_player.void_pocket.cards)
-	
+
 func _on_viewport_resized() -> void:
 	var size := get_viewport_rect().size
 	var sx := size.x / GameBoard.DESIGN_SIZE.x
