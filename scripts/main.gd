@@ -33,16 +33,14 @@ func _ready() -> void:
 	
 	var test_p1 := Player.new(1)
 	var test_p2 := Player.new(2)
-	print("Player 1 ID: ",test_p1.id, ", ","Player 2 ID: ",test_p2.id)
-	var test_trap: Dictionary = cards["HTL-023"].duplicate()
-	test_trap["id"] = "TEST-001"
-	test_trap["isToken"] = false
-	cards["TEST-001"] = test_trap
 	game_manager.players = {1: test_p1, 2: test_p2}
-	game_manager.place_card(test_p2,"P3",test_trap,1)
-	game_manager.place_card(test_p2,"P3",test_trap,2)
+	game_manager.place_card(test_p1,"Domain",cards["HTL-010"],1)
+	game_manager.place_card(test_p1,"Domain",cards["HTL-071"],1)
+	print("Nobber in Domain: ", game_manager.place_card(test_p1, "Domain", cards["HTL-088"], 1))
+	print("P1 Domain: ", test_p1.board.get_pocket("Domain").cards)
+	game_manager.place_card(test_p2,"P3",cards["HTL-023"],1)
+	game_manager.place_card(test_p2,"P3",cards["HTL-023"],2)
 	print("P1 Supply Discard: ", test_p1.board.get_pocket("Supply Discard").cards)
-	print("P2 Supply Discard: ", test_p2.board.get_pocket("Supply Discard").cards)
 	print("P2 P3 Sub1: ", test_p2.board.get_sub_pocket("P3").cards)
 	
 

@@ -21,20 +21,21 @@ func move_top(from_pocket: Pocket, to_pocket: Pocket) -> bool:
 
 func place_card(player: Player, zone_name: String, card: Dictionary, owner_id: int) -> bool:
 	if card["subType"] == "Trap" and zone_name in BoardData.PATH_TILES:
-		return _replace_trap(player, zone_name, card, owner_id)
+		return _replace_card(player.board.get_sub_pocket(zone_name), card, owner_id)
+	if zone_name == "Domain":
+		return _replace_card(player.board.get_pocket(zone_name), card, owner_id)
 	return player.board.get_pocket(zone_name).add_card(card, owner_id)
 
-func _replace_trap(player: Player, zone_name: String, card: Dictionary, owner_id: int) -> bool:
-	var sub := player.board.get_sub_pocket(zone_name)
-	if sub.peek_top() != "" and sub.accepts_card(card):
-		var old_owner := sub.peek_owner()
-		var top_id := sub.draw_top()
+func _replace_card(pocket: Pocket, card: Dictionary, owner_id: int) -> bool:
+	if pocket.peek_top() != "" and pocket.accepts_card(card):
+		var old_owner := pocket.peek_owner()
+		var top_id := pocket.draw_top()
 		var old_card: Dictionary = card_library[top_id]
 		var old_type: String = old_card["type"]
 		players[old_owner].board.get_pocket(DISCARD_FOR[old_type]).add_card(card_library[top_id], old_owner)
 		_void_tokens(players[old_owner])
-		return sub.add_card(card, owner_id)
-	return sub.add_card(card, owner_id)
+		return pocket.add_card(card, owner_id)
+	return pocket.add_card(card, owner_id)
 
 func _void_tokens(player: Player) -> void:
 	for item in DISCARD_FOR.values():
