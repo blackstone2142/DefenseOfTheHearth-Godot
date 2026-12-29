@@ -34,15 +34,12 @@ func _ready() -> void:
 	var test_p1 := Player.new(1)
 	var test_p2 := Player.new(2)
 	game_manager.players = {1: test_p1, 2: test_p2}
-	game_manager.place_card(test_p1,"Domain",cards["HTL-010"],1)
-	game_manager.place_card(test_p1,"Domain",cards["HTL-071"],1)
-	print("Nobber in Domain: ", game_manager.place_card(test_p1, "Domain", cards["HTL-088"], 1))
-	print("P1 Domain: ", test_p1.board.get_pocket("Domain").cards)
-	game_manager.place_card(test_p2,"P3",cards["HTL-023"],1)
-	game_manager.place_card(test_p2,"P3",cards["HTL-023"],2)
-	print("P1 Supply Discard: ", test_p1.board.get_pocket("Supply Discard").cards)
-	print("P2 P3 Sub1: ", test_p2.board.get_sub_pocket("P3").cards)
-	
+	game_manager.place_card(test_p1,"B1",cards["HTL-001"],1)
+	var backpack: Pocket = test_p1.board.get_pocket("B1").cards[0]["attached"]
+	print("Attach Nobber: ", backpack.add_card(cards["HTL-088"], 1))
+	print("Attach Auto Loader: ", backpack.add_card(cards["HTL-008"], 1))
+	print("Attach High Explosive: ", backpack.add_card(cards["HTL-009"], 1))
+	print("In the backpack: ", backpack.peek_top())
 
 func _on_viewport_resized() -> void:
 	var size := get_viewport_rect().size

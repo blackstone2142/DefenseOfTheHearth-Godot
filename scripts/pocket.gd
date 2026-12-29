@@ -56,9 +56,15 @@ func can_add(card: Dictionary) -> bool:
 func add_card(card: Dictionary, owner_id : int) -> bool:
 	if not can_add(card):
 		return false
-	var entry := {"id": card["id"], "isToken": card["isToken"], "owner": owner_id}
+	var entry := {"id": card["id"], "isToken": card["isToken"], "owner": owner_id, "attached": _make_attached(card)}
 	cards.append(entry)
 	return true
+
+func _make_attached(card: Dictionary) -> Pocket:
+	var attached := Pocket.new()
+	if card["superType"] in ["Building","Unique Building"]:
+		attached.setup(1,[],[],["Skill"],[],["Augment"])
+	return attached
 
 func remove_card(card_id: String) -> bool:
 	for i in cards.size():
