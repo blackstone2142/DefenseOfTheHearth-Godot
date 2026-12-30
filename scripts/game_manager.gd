@@ -24,6 +24,8 @@ func place_card(player: Player, zone_name: String, card: Dictionary, owner_id: i
 		return _replace_card(player.board.get_sub_pocket(zone_name), card, owner_id)
 	if zone_name == "Domain":
 		return _replace_card(player.board.get_pocket(zone_name), card, owner_id)
+	if card["subType"] == "Augment":
+		return _attach_card(player.board.get_pocket(zone_name),card,owner_id)
 	return player.board.get_pocket(zone_name).add_card(card, owner_id)
 
 func _replace_card(pocket: Pocket, card: Dictionary, owner_id: int) -> bool:
@@ -36,6 +38,15 @@ func _replace_card(pocket: Pocket, card: Dictionary, owner_id: int) -> bool:
 		_void_tokens(players[old_owner])
 		return pocket.add_card(card, owner_id)
 	return pocket.add_card(card, owner_id)
+
+func _attach_card(pocket: Pocket, card: Dictionary, owner_id: int) -> bool:
+	# 1. Get the top card's backpack, in a variable called backpack
+	var backpack := pocket.peek_attached()
+	# 2. If backpack is null, there's nothing to attach to: return false
+	if backpack == null:
+		return false
+	# 3. Add the card to the backpack, and return the answer
+	return backpack.add_card(card,owner_id)
 
 func _void_tokens(player: Player) -> void:
 	for item in DISCARD_FOR.values():

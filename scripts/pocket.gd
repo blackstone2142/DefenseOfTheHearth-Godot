@@ -90,7 +90,12 @@ func peek_top() -> String:
 func peek_owner() -> int:
 	if cards.is_empty():
 		return 0
-	return cards[0]["owner"]	
+	return cards[0]["owner"]
+
+func peek_attached() -> Pocket:
+	if cards.is_empty():
+		return null
+	return cards[0]["attached"]
 
 func remove_tokens() -> void:
 	var kept : Array = []
