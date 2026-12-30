@@ -34,11 +34,11 @@ func _ready() -> void:
 	var test_p1 := Player.new(1)
 	var test_p2 := Player.new(2)
 	game_manager.players = {1: test_p1, 2: test_p2}
-	game_manager.place_card(test_p1,"B1",cards["HTL-001"],1)
-	print("Autoloader on B1: ", game_manager.place_card(test_p1,"B1",cards["HTL-008"],1))
-	print("High Explosive on B1: ", game_manager.place_card(test_p1,"B1",cards["HTL-009"],1))
-	print("High Explosive on B1: ", game_manager.place_card(test_p1,"B2",cards["HTL-008"],1))
-	print("B1 backpack: ", test_p1.board.get_pocket("B1").peek_attached().peek_top())
+	game_manager.place_card(test_p1,"Hero",cards["HTL-128"],1)
+	print("Attach class on Pedro: ", game_manager.place_card(test_p1,"Hero",cards["HTL-132"],1))
+	print("Autoloader on hero: ", game_manager.place_card(test_p1,"Hero",cards["HTL-008"],1))
+	print("Cards on the Hero tile: ", test_p1.board.get_pocket("Hero").cards.size())
+	print("Hero backpack: ", test_p1.board.get_pocket("Hero").peek_attached().peek_top())
 
 func _on_viewport_resized() -> void:
 	var size := get_viewport_rect().size

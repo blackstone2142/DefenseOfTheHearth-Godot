@@ -64,6 +64,8 @@ func _make_attached(card: Dictionary) -> Pocket:
 	var attached := Pocket.new()
 	if card["superType"] in ["Building","Unique Building"]:
 		attached.setup(1,[],[],["Skill"],[],["Augment"])
+	if card["superType"] == "Hero":
+		attached.setup(UNCAPPED,[],[],["Class"])
 	return attached
 
 func remove_card(card_id: String) -> bool:

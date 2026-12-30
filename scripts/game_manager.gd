@@ -24,7 +24,7 @@ func place_card(player: Player, zone_name: String, card: Dictionary, owner_id: i
 		return _replace_card(player.board.get_sub_pocket(zone_name), card, owner_id)
 	if zone_name == "Domain":
 		return _replace_card(player.board.get_pocket(zone_name), card, owner_id)
-	if card["subType"] == "Augment":
+	if card["subType"] == "Augment" or card["superType"] == "Class":
 		return _attach_card(player.board.get_pocket(zone_name),card,owner_id)
 	return player.board.get_pocket(zone_name).add_card(card, owner_id)
 

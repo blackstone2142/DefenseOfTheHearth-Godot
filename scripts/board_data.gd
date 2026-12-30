@@ -13,7 +13,7 @@ func _init() -> void:
 	pockets["Domain"] = domain
 	
 	var hero := Pocket.new()
-	hero.setup(1,[],[],["Hero","Class"])
+	hero.setup(1,[],[],["Hero"])
 	pockets["Hero"] = hero
 	
 	var hearth := Pocket.new()
