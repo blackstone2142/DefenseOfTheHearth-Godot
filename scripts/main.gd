@@ -34,11 +34,16 @@ func _ready() -> void:
 	var test_p1 := Player.new(1)
 	var test_p2 := Player.new(2)
 	game_manager.players = {1: test_p1, 2: test_p2}
-	game_manager.place_card(test_p1,"Hero",cards["HTL-128"],1)
-	print("Attach class on Pedro: ", game_manager.place_card(test_p1,"Hero",cards["HTL-132"],1))
-	print("Autoloader on hero: ", game_manager.place_card(test_p1,"Hero",cards["HTL-008"],1))
-	print("Cards on the Hero tile: ", test_p1.board.get_pocket("Hero").cards.size())
-	print("Hero backpack: ", test_p1.board.get_pocket("Hero").peek_attached().peek_top())
+	game_manager.place_card(test_p1, "B1", cards["HTL-001"], 1)
+	game_manager.place_card(test_p1, "B1", cards["HTL-008"], 2)
+	var b1 := test_p1.board.get_pocket("B1")
+	print("Destroy B1: ", game_manager._destroy_top(b1))
+	print("Destroy B1 again: ", game_manager._destroy_top(b1))
+	print("Cards on B1: ", b1.cards.size())
+	# Your turn: print how many cards are in Player 1's Supply Discard
+	print("Cards in Player 1 Supply Discard: ", test_p1.board.get_pocket("Supply Discard").cards)
+	# Your turn: print how many cards are in Player 2's Supply Discard
+	print("Cards in Player 2 Supply Discard: ", test_p2.board.get_pocket("Supply Discard").cards)
 
 func _on_viewport_resized() -> void:
 	var size := get_viewport_rect().size
